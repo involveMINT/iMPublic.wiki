@@ -5,4 +5,4 @@
 - [Making A Full-Stack Change To The Project]()
 
 ## Artifacts ##
-- [Application ERD]()
+- [Project ERD]()
