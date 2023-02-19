@@ -1,7 +1,8 @@
 # InvolveMINT Repository Wiki #
 
 ## Guides ##
-- [Making A Full-Stack Change To The Application]()
+- [Running The Project](https://github.com/involveMINT/iMPublic/blob/main/README.md)
+- [Making A Full-Stack Change To The Project]()
 
 ## Artifacts ##
 - [Application ERD]()
