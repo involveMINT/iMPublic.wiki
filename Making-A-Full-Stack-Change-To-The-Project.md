@@ -151,5 +151,3 @@ Now we want to perform a modification to the Frontend to allow the Frontend to c
 Now we are done and have created a project-wide code change using the Frontend and Backend! 
  
 *The code for this example can be found on the [onboarding/song-example branch](https://github.com/involveMINT/iMPublic/tree/onboarding/song-example)*
-
-*Additional information about @orcha can be found [here]()
