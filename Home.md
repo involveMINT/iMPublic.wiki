@@ -5,4 +5,4 @@
 - [Making A Full-Stack Change To The Project](https://github.com/involveMINT/iMPublic/wiki/Making-A-Full-Stack-Change-To-The-Project)
 
 ## Artifacts ##
-- [Project ERD]()
+- [Project Data Model/ERD]()
