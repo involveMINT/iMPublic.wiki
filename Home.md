@@ -2,7 +2,7 @@
 
 ## Guides ##
 - [Running The Project](https://github.com/involveMINT/iMPublic/blob/main/README.md)
-- [Making A Full-Stack Change To The Project]()
+- [Making A Full-Stack Change To The Project](https://github.com/involveMINT/iMPublic/wiki/Making-A-Full-Stack-Change-To-The-Project)
 
 ## Artifacts ##
 - [Project ERD]()
