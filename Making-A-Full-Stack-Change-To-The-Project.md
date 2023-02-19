@@ -2,6 +2,8 @@
 
 Our objective for this guide is to add a small feature to the project which will require changes to both the Frontend and Backend to successfully work. We will use a toy example of a "song"; however, feel free to try adding your own concept.
 
+*The code for this example can be found on the [onboarding/song-example branch](https://github.com/involveMINT/iMPublic/tree/onboarding/song-example)*
+
 ## Making A Backend Change ##
 
 To start, we first have to perform a modification to the Backend to add the concept of a "song" to the project and have it persist in the system. This requires edits to the libs/shared folder and libs/server folders and you will need to how to use typeorm, @orcha, and nestjs.
@@ -149,5 +151,3 @@ Now we want to perform a modification to the Frontend to allow the Frontend to c
 ![218340055-340e2409-f46c-4dd8-88bb-fca90ee92bf3](https://user-images.githubusercontent.com/59340807/219967419-099a35da-e946-4a09-ac03-cd8430742304.png)
 
 Now we are done and have created a project-wide code change using the Frontend and Backend! 
- 
-*The code for this example can be found on the [onboarding/song-example branch](https://github.com/involveMINT/iMPublic/tree/onboarding/song-example)*
