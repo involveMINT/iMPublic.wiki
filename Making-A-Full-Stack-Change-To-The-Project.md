@@ -4,6 +4,10 @@ Our objective for this guide is to add a small feature to the project which will
 
 *The code for this example can be found on the [onboarding/song-example branch](https://github.com/involveMINT/iMPublic/tree/onboarding/song-example)*
 
+## Prerequisites ##
+
+- Ensure that you are able to pull the codebase down and run it. Follow the instructions [here](https://github.com/involveMINT/iMPublic/blob/main/README.md).
+
 ## Making A Backend Change ##
 
 To start, we first have to perform a modification to the Backend to add the concept of a "song" to the project and have it persist in the system. This requires edits to the libs/shared folder and libs/server folders and you will need to how to use typeorm, @orcha, and nestjs.
