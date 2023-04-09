@@ -3,6 +3,7 @@
 ## Guides ##
 - [Running The Project](https://github.com/involveMINT/iMPublic/blob/main/README.md)
 - [Making A Full-Stack Change To The Project](https://github.com/involveMINT/iMPublic/wiki/Making-A-Full-Stack-Change-To-The-Project)
+- [How to Contribute](https://github.com/involveMINT/iMPublic/wiki/%5BOpen-Source%5D-How-To-Contribute)
 
 ## Artifacts ##
 - [Project Data Model/ERD](https://github.com/involveMINT/iMPublic/wiki/Viewing-the-UML-structure)
