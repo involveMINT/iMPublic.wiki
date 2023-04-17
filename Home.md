@@ -9,3 +9,4 @@
 
 ## Artifacts ##
 - [Project Data Model/ERD](https://github.com/involveMINT/iMPublic/wiki/Viewing-the-UML-structure)
+- [Activity Feed Architecture & Files](https://github.com/involveMINT/iMPublic/wiki/Activity-Feed-Architecture-&-Files)
