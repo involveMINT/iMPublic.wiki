@@ -1,4 +1,4 @@
-The objective of this guide is to highlight the architecture for the newly added Activity Feed and walk through the files that were changed and how they interact. After reading this guide, you should be able to understand which files to edit to make changes and also how the InvolveMINT repository is built.
+The objective of this guide is to highlight the architecture for the newly added Activity Feed and walk through the files that were changed and how they interact. After reading this guide, you should be able to understand which files to edit to make changes and also how the InvolveMINT repository is built. Although the information here pertains to the Activity Feed, the files changed and the patterns are the general way to add features to the InvolveMINT repository and are helpful to any developer. 
 
 *The code for the Activity Feed can be found on the [feature/activity-feed branch](https://github.com/involveMINT/iMPublic/tree/feature/activity-feed) although in the near future it may be merged into the [main](https://github.com/involveMINT/iMPublic)*
 
