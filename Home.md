@@ -1,4 +1,4 @@
-# InvolveMINT Repository Wiki #
+# InvolveMINT Repository Wiki ℹ️ #
 
 ## Guides ##
 - [How to Contribute](https://github.com/involveMINT/iMPublic/wiki/%5BOpen-Source%5D-How-To-Contribute)
@@ -8,5 +8,5 @@
 
 
 ## Artifacts ##
-- [Project Data Model/ERD](https://github.com/involveMINT/iMPublic/wiki/Viewing-the-UML-structure)
 - [Activity Feed Architecture & Files](https://github.com/involveMINT/iMPublic/wiki/Activity-Feed-Architecture-&-Files)
+- [Project Data Model/ERD](https://github.com/involveMINT/iMPublic/wiki/Viewing-the-UML-structure)
