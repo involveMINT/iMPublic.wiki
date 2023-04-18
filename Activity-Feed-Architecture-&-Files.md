@@ -1,4 +1,11 @@
-# Activity Feed Architecture #
+The objective of this guide is to highlight the architecture for the newly added Activity Feed and walk through the files that were changed and how they interact. After reading this guide, you should be able to understand which files to edit to make changes and also how the InvolveMINT repository is built. 
+
+## Prerequisites ##
+
+- Ensure that you are able to pull the codebase down and run it. Follow the instructions [here](https://github.com/involveMINT/iMPublic/blob/main/README.md).
+- It *may* also be helpful to have completed the guide [here](https://github.com/involveMINT/iMPublic/wiki/Making-A-Full-Stack-Change-To-The-Project), so that you have a basic understanding of the InvolveMINT architecture and files.
+
+## Activity Feed Architecture ##
 
 
-# Activity Feed Files #
+## Activity Feed Files ##
