@@ -10,4 +10,4 @@ The objective of this guide is to highlight the architecture for the newly added
 ## Activity Feed Architecture ##
 
 
-## Activity Feed Files ##
+## Activity Feed Files Explained ##
