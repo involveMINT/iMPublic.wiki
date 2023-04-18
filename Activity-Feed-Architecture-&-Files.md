@@ -11,3 +11,8 @@ The objective of this guide is to highlight the architecture for the newly added
 
 
 ## Activity Feed Files Explained ##
+- Domain
+- Frontend/Client Angular Components
+- Frontend/Client State Management
+- Frontend/Client --> Backend/Server Orchestration
+- Backend/Server Implementation
