@@ -1,5 +1,3 @@
-# Making A Full-Stack Change To The Project #
-
 Our objective for this guide is to add a small feature to the project which will require changes to both the Frontend and Backend to successfully work. We will use a toy example of a "song"; however, feel free to try adding your own concept.
 
 *The code for this example can be found on the [onboarding/song-example branch](https://github.com/involveMINT/iMPublic/tree/onboarding/song-example)*
