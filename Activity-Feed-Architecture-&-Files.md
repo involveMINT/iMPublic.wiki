@@ -5,7 +5,7 @@ The objective of this guide is to explain the architecture for the newly added A
 ## Prerequisites ##
 
 - Ensure that you are able to pull the codebase down and run it. Follow the instructions [here](https://github.com/involveMINT/iMPublic/blob/main/README.md).
-- It *may* also be helpful to have completed the guide [here](https://github.com/involveMINT/iMPublic/wiki/Making-A-Full-Stack-Change-To-The-Project), so that you have a basic understanding of the InvolveMINT architecture, files, and system interactions.
+- It's *likely* also helpful to have completed the guide [here](https://github.com/involveMINT/iMPublic/wiki/Making-A-Full-Stack-Change-To-The-Project), so that you have a basic understanding of the InvolveMINT architecture, files, and system interactions.
 
 ## Activity Feed Architecture ##
 
