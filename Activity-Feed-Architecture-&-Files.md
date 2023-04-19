@@ -9,7 +9,7 @@ The objective of this guide is to explain the architecture for the newly added A
 
 ## Activity Feed Architecture ##
 
-To implement a substantial full-stack change to the InvolveMINT repository (one that adds new persistent data and has new pages for users to view) there are four key areas of the repository that need to be architected and files added.
+To implement a substantial full-stack change to the InvolveMINT repository--one that adds new persistent data and has new pages for users to view--there are four key areas of the repository that need to be architected and files added.
 
 ### Domain ℹ️ ###
 
