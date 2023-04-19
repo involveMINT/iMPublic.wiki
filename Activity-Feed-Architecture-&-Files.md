@@ -13,16 +13,23 @@ To implement a substantial full-stack change to the InvolveMINT repository--one 
 
 ### Domain ℹ️ ###
 
+As indicated by the library name, files within the *shared/domain* project define the *data domains* for each of the concepts within the InvolveMINT application. This is the location where developers need to make edits to define the general shape of a data object, the API/orchestration between the client-server and the inputs/outputs, queries for how data is fetched, generic logic, and more. Objects that have their domains defined here are able to be used in both the client & server projects via `import {...} from '@involvemint/shared/domain'`.
+
 ### Client State Management 🌀 ###
+
+These files are responsible for handling the management of state -- the data that the Angular components use to render a *view*. This is the location where developers need to make edits to define what happens based on state changes and how things get updated. To handle state management, the InvolveMINT repository uses [NgRx](https://ngrx.io/) to handle state management which requires knowledge of observables.
 
 ### Client Angular Components 💻 ###
 
+These files are responsible for the *view* and are what most people would consider being the 'frontend' development. This is the location where developers need to make edits to define how users will see the InvolveMINT application, the data that will be used, and the logic that occurs. As indicated by the name, the InvolveMINT repository uses [Angular components](https://angular.io/guide/component-overview) to handle the rendering and business logic of front-end views.
+
 ### Server Application + Domain Services 🧮 ###
+
+Server services are the heart of the Server implementation. Domain services on the server side generally take the data definitions defined in the 'domain' and then implement them so that there is a table (or view) in the database that can store the information and provides ORM (Object Relational Mapping) features for easy/programmatic access to the values. Application services get forwarded RPC calls via orchestrations to the backend and are where developers need to put the logic that needs to be executed based on the orchestration call.
 
 ## Activity Feed Files Explained ##
 
 ### Domain ℹ️ ###
-As indicated by the library name, files within the *shared/domain* project define the *data domains* for each of the concepts within the InvolveMINT application. This is the location where developers need to make edits to define the general shape of a data object, the API/orchestration between the client-server and the inputs/outputs, queries for how data is fetched, generic logic, and more. Objects that have their domains defined here are able to be used in both the client & server projects via `import {...} from '@involvemint/shared/domain'`.
 
 - **[Activity Post Orchestration Interface](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/shared/domain/src/lib/domain/activity-post/activity-post.orchestration.ts)** => Orchestrations at InvolveMINT are *VERY IMPORTANT*. They define the methods that connect the client-server together by specifying the names of the methods, their return values, and the DTO (input arguments). The `IActivityPostOrchestration` defines the interface for the orchestrations that Activity Posts will have; however, both the server and client must implement the interface in order to allow client to call the server and receive the requested data as required.
   - Ex:
@@ -40,7 +47,6 @@ As indicated by the library name, files within the *shared/domain* project defin
     - `ActivityFeedQuery` => Generic query to fetch a paginated list of `ActivityPost`s  where the limit per page is 10
 
 ### Client State Management 🌀 ###
-These files are responsible for handling the management of state -- the data that the Angular components use to render a *view*. This is the location where developers need to make edits to define what happens based on state changes and how things get updated. To handle state management, the InvolveMINT repository uses [NgRx](https://ngrx.io/) to handle state management which requires knowledge of observables.
 
 - **[Activity Post Actions](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/client/shared/data-access/src/lib/%2Bstate/activity-posts/activity-posts.actions.ts)** =>  An 'action' is a component of Angular state management that sends out a signal that something happened or needs to be done. They have similarities to functions in that releasing/invoking an action on the state management lifecycle will invoke some background action in the system. With actions you specify the name of the action (so others can listen for it) and the values that are passed along with that action. 
   - Examples:
@@ -66,7 +72,6 @@ These files are responsible for handling the management of state -- the data tha
 
 
 ### Client Angular Components 💻 ###
-These files are responsible for the *view* and are what most people would consider being the 'frontend' development. This is the location where developers need to make edits to define how users will see the InvolveMINT application, the data that will be used, and the logic that occurs. As indicated by the name, the InvolveMINT repository uses [Angular components](https://angular.io/guide/component-overview) to handle the rendering and business logic of front-end views.
 
 - **[Activity Feed Component](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/client/shell/src/lib/activityfeed/activityposts/activityposts.component.ts)** => The first thing you will notice is the `State` interface defined at the start. Defining a 'State' interface for an Angular component and extending the `StatefulComponent<State>` allows the component to know what the state being tracked is and dynamically update/re-render the component when the underlying state is updated (via `this.updateState(...)`). The Activity Posts Component state tracks the currently loaded Activity Posts, the digest posts (notifications), and if the state has been loaded. The `ActivityFeedComponent` itself is the primary component that works in conjunction with activityposts.component.html to provide the Activity Post Feed view to users. It is a stateful component (see state interface), which tracks the Activity Posts loaded in the state manager using the posts$ selector view. It provides an infinite scrolling ability to users that will continuously fetch and display more posts as users scroll down until. This component handles mostly the *tracking/re-rending of post data and user requests*, the rendering of individual posts data is handled mostly by the post.component.
 
@@ -88,7 +93,6 @@ Client-Server orchestration is about getting the client and server to communicat
 - **[Server -- Activity Post Orchestration](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/server/orcha/src/lib/activity-post/activity-post.orchestration.ts)** => Implements each of the orchestration methods defined in `IActivityPostOrchestration` ⬆️ for the server. The business logic for the method calls is handled by the `ActivityPostService` which gets forwarded the method arguments, executes application logic, then returns the appropriate values back.
 
 ### Server Application + Domain Services 🧮 ###
-Server services are the heart of the Server implementation. Domain services on the server side generally take the data definitions defined in the 'domain' and then implement them so that there is a table (or view) in the database that can store the information and provides ORM (Object Relational Mapping) features for easy/programmatic access to the values. Application services get forwarded RPC calls via orchestrations to the backend and are where developers need to put the logic that needs to be executed based on the orchestration call.
 
 - **[Activity Post Service](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/server/core/application-services/src/lib/activity-post/activity-post.service.ts)** => A 'service' implements the backend server *application logic* required for orchestration methods defined in orchestration interfaces such as [`IActivityPostOrchestration`](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/shared/domain/src/lib/domain/activity-post/activity-post.orchestration.ts); however, they can also be standalone service that provides some useful utility (such as [`AuthService`](https://github.com/involveMINT/iMPublic/blob/feature/activity-feed/libs/server/core/application-services/src/lib/auth/auth.service.ts)). They are responsible for validating inputs, performing validation checks, updating the databases as required, and returning outputs. They consume repositories (databases) and other services to implement the logic required. `ActivityPostService` is used in the Server implementation of [`IActivityPostOrchestration`](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/server/orcha/src/lib/activity-post/activity-post.orchestration.ts) to wrap all the calls and provides the application logic for all orchestration calls.
   - Ex:
