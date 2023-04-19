@@ -9,7 +9,7 @@ The objective of this guide is to explain the architecture for the newly added A
 
 ## Activity Feed Architecture ##
 
-To implement a substantial full-stack change to the InvolveMINT repository--one that adds new persistent data and has new pages for users to view--there are four key areas of the repository that need to be architected and files added.
+To implement a substantial full-stack change to the InvolveMINT repository--one that adds new persistent data and has new pages for users to view--there are five key areas of the repository that need to be architected and files added.
 
 ### Domain ℹ️ ###
 
@@ -22,6 +22,10 @@ These files are responsible for handling the management of state -- the data tha
 ### Client Angular Components 💻 ###
 
 These files are responsible for the *view* and are what most people would consider being the 'frontend' development. This is the location where developers need to make edits to define how users will see the InvolveMINT application, the data that will be used, and the logic that occurs. As indicated by the name, the InvolveMINT repository uses [Angular components](https://angular.io/guide/component-overview) to handle the rendering and business logic of front-end views.
+
+### Client <--> Server Orchestration 📞 ###
+
+Client-Server orchestration is about getting the client and server to communicate (two separate projects that exist in different containers in production). The framework that is used is called [@orcha](https://github.com/jczacharia/orcha) and was built by a previous InvolveMINT developer. In essence, you create a generic orchestration (in domain) that is implemented in both the client and server and creates an RPC networking interface for you. An RPC allows you to call and fetch the data from the network (client -> server -> client) by simply doing a method call on the defined orchestration and passing the appropriate values.
 
 ### Server Application + Domain Services 🧮 ###
 
@@ -68,7 +72,7 @@ Server services are the heart of the Server implementation. Domain services on t
 - **[User Facade -- Activity Posts Additions](https://github.com/involveMINT/iMPublic/blob/feature/activity-feed/libs/client/shared/data-access/src/lib/+state/user.facade.ts#L655-L746)** => A 'facade' in the InvolveMINT repository is simply a wrapper around the NgRx components specified above ⬆️ that can be used in Angular components to make managing the state easier. Generally, there are dispatchers to dispatch 'actions' into the state lifecycle, selectors to allow components to easily access defined 'selectors', and action listeners that trigger when a specific action is observed. The highlighted code [here](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/client/shell/src/lib/activityfeed/activityposts/activityposts.component.ts#L63-L79) shows how the `UserFacade` is utilized within a component to manage state.
   - Ex:
     - `posts.dispatchers.loadPosts` => selects from the state store the current posts, then dispatches a `loadPosts` actions to fetch the next page of posts (which will be picked up by 'effects' and passed along).
-    - `posts.selectors.posts$` => selects from the state store the current posts using the `getPosts` selector and performs an initial load of Posts by dipsatching a `loadPosts` if nothing loaded yet; components can `pipe`/`subscribe` to this method to receive updates when the state changes.
+    - `posts.selectors.posts$` => selects from the state store the current posts using the `getPosts` selector and performs an initial load of Posts by dispatching a `loadPosts` if nothing loaded yet; components can `pipe`/`subscribe` to this method to receive updates when the state changes.
 
 
 ### Client Angular Components 💻 ###
@@ -82,7 +86,6 @@ Server services are the heart of the Server implementation. Domain services on t
 - **[Activity Post Modal Component](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/client/shell/src/lib/activityfeed/activityposts/modal-post/modal-post.component.ts)** => The `ModalPostComponent` is responsible for *tracking and rendering a modal to view a single Activity Post*. As such, its `State` interface tracks a single post. Currently, it is used to view a Post attached to a notification when clicked in `ModalDigestComponent`. The component tracks the Activity Post using the `getPost(...)` selector view and renders the Activity Post within the component using the activity post. component. The modal also requires a `post` input which it uses to decipher which post to track.
 
 ### Client <--> Server Orchestration 📞 ###
-Client-Server orchestration is about getting the client and server to communicate (two separate projects that exist in different containers in production). The framework that is used is called [@orcha](https://github.com/jczacharia/orcha) and was built by a previous InvolveMINT developer. In essence, you create a generic orchestration (in domain) that is implemented in both the client and server and creates an RPC networking interface for you. An RPC allows you to call and fetch the data from the network (client -> server -> client) by simply doing a method call on the defined orchestration and passing the appropriate values.
 
 - **[Activity Post Orchestration Interface](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/shared/domain/src/lib/domain/activity-post/activity-post.orchestration.ts)** => Orchestrations at InvolveMINT are *VERY IMPORTANT*. They define the methods that connect the client-server together by specifying the names of the methods, their return values, and the DTO (input arguments). The `IActivityPostOrchestration` defines the interface for the orchestrations that Activity Posts will have; however, both the server and client must implement the interface in order to allow client to call the server and receive the requested data as required.
   - Ex:
