@@ -15,6 +15,21 @@ The objective of this guide is to highlight the architecture for the newly added
 ### Domain ℹ️ ###
 As indicated by the library name, files within the *shared/domain* project define the *data domains* for each of the concepts within the InvolveMINT application. This is the location where developers need to make edits to define the general shape of a data object, the API/orchestration between the client-server and the inputs/outputs, queries for how data is fetched, generic logic, and more. Objects that have their domains defined here are able to be used in both the client & server projects via `import {...} from '@involvemint/shared/domain'`.
 
+- **[Activity Post Orchestration Interface](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/shared/domain/src/lib/domain/activity-post/activity-post.orchestration.ts)** => Orchestrations at InvolveMINT are *VERY IMPORTANT*. They define the methods that connect the client-server together by specifying the names of the methods, their return values, and the DTO (input arguments). The `IActivityPostOrchestration` defines the interface for the orchestrations that Activity Posts will have; however, both the server and client must implement the interface in order to allow client to call the server and receive the requested data as required.
+  - Ex:
+    - `get` => defines the interface for a `get` method which enables the client to call the server (using the method and passing a DTO input) to fetch an individual Activity Post.
+
+- **[Activity Post DTOs](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/shared/domain/src/lib/domain/activity-post/activity-post.dtos.ts)** =>  DTOs are a data structure that defines the incoming arguments for an orchestration call (1+ arguments); The Activity Post DTOs do this for the `IActivityPostOrchestration` calls ⬆️
+  - Ex:
+    - GetActivityPostDto => Defines the arguments for the `get` `IActivityPostOrchestration` call. Simply takes in a post ID string so that the server is able to fetch the post from the DB.
+
+- **[Activity Post Model](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/shared/domain/src/lib/domain/activity-post/activity-post.model.ts)** =>  `ActivityPost` defines the interface for the Activity Post modal. It explicitly lays out what the fields are for an Activity Post, their values, and their relationship to other models in the InvolveMINT repository.
+
+- **[Activity Post Queries](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/shared/domain/src/lib/domain/activity-post/activity-post.queries.ts)** => Queries are consumed by orchestration calls on the Client-side and they are used to tell services which fields for an entity should be returned ('true' value on the field). For an example of how the queries are used see the code for `PostEffects` [here](https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/client/shared/data-access/src/lib/%2Bstate/activity-posts/activity-posts.effects.ts#L34-L42) and [here]https://github.com/involveMINT/iMPublic/blob/ac819468e84a2b233fd26b16dcb2bd4ef97bb2c2/libs/client/shared/data-access/src/lib/%2Bstate/activity-posts/activity-posts.effects.ts#L59-L62().
+  - Ex:
+    - `ActivityPostQuery` => Generic query for an `ActivityPost` which returns a subset of the fields in an ActivityPost.
+    - `ActivityFeedQuery` => Generic query to fetch a paginated list of `ActivityPost`s  where the limit per page is 10
+
 ### Client State Management 🌀 ###
 These files are responsible for handling the management of state -- the data that the Angular components use to render a *view*. This is the location where developers need to make edits to define what happens based on state changes and how things get updated. To handle state management, the InvolveMINT repository uses [NgRx](https://ngrx.io/) to handle state management which requires knowledge of observables.
 
