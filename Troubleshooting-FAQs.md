@@ -32,7 +32,13 @@
 3. Under “Data Output”, select all old entries and delete
 4. Refresh the Involvemint database
 
-### 5. Error on Process Enrollment Application (when trying to approve ChangeMaker application as ServeAdmin)
+### 5. Error on Submit Sp Application (when trying to create a ServePartner account to create projects)
+
+<img width="950" alt="Screenshot 2023-04-28 at 12 38 31 PM" src="https://user-images.githubusercontent.com/62992282/235204938-8c80a7d8-29fd-4a54-8d46-0ca86c23fc94.png">
+
+- Follow instructions in [this](https://docs.google.com/document/d/1imtaBc3GKcnwyPHYMIVAdnuDHsuJH4aslbbJRYeMm3I/edit) document under _Creating Activity Posts (for testing)_, step 2
+
+### 6. Error on Process Enrollment Application (when trying to approve ChangeMaker application as ServePartner)
 
 <img width="419" alt="Screenshot 2023-04-06 at 11 56 08 AM" src="https://user-images.githubusercontent.com/62992282/231613568-0122a25d-6bb7-465e-bc54-a0698fa22497.png">
 
